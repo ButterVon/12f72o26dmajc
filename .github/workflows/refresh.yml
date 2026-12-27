@@ -8,8 +8,13 @@ on:
         required: false
         type: boolean
         default: false
+      repost_artwork_test:
+        description: 'Repost latest article as a labeled artwork test (may send one extra Discord post)'
+        required: false
+        type: boolean
+        default: false
       test_source:
-        description: 'Source to test (ignored if the checkbox is off)'
+        description: 'Source to test (ignored unless a test checkbox is on)'
         type: choice
         required: true
         default: tcgplayer-modern
@@ -70,11 +75,14 @@ jobs:
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
           PUBLISH_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_test_article }}
+          REPOST_ARTWORK: ${{ github.event_name == 'workflow_dispatch' && inputs.repost_artwork_test }}
           TEST_SOURCE: ${{ inputs.test_source }}
         shell: bash
         run: |
           args=(--base-url "$PAGES_BASE_URL")
-          if [[ "$PUBLISH_TEST" == "true" ]]; then
+          if [[ "$REPOST_ARTWORK" == "true" ]]; then
+            args+=(--test-source "${TEST_SOURCE:-tcgplayer-modern}" --repost-image)
+          elif [[ "$PUBLISH_TEST" == "true" ]]; then
             args+=(--test-source "${TEST_SOURCE:-tcgplayer-modern}")
           fi
           python scripts/generate.py "${args[@]}"
