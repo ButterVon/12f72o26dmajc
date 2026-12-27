@@ -1,0 +1,18 @@
+{
+  "site_title": "Planeswalker RSS",
+  "initial_recent_count": 0,
+  "initial_recent_days": 7,
+  "max_new_age_days": 14,
+  "max_items": 50,
+  "sources": [
+    {"id":"tcgplayer-modern", "title":"TCGplayer — Modern", "type":"tcgplayer", "format":"modern", "enabled":true},
+    {"id":"tcgplayer-commander", "title":"TCGplayer — Commander", "type":"tcgplayer", "format":"commander", "enabled":true},
+    {"id":"tcgplayer-standard", "title":"TCGplayer — Standard", "type":"tcgplayer", "format":"standard", "enabled":true},
+    {"id":"tcgplayer-pioneer", "title":"TCGplayer — Pioneer", "type":"tcgplayer", "format":"pioneer", "enabled":true},
+    {"id":"tcgplayer-pauper", "title":"TCGplayer — Pauper", "type":"tcgplayer", "format":"pauper", "enabled":true},
+    {"id":"tcgplayer-legacy", "title":"TCGplayer — Legacy", "type":"tcgplayer", "format":"legacy", "enabled":true},
+    {"id":"tcgplayer-limited", "title":"TCGplayer — Limited", "type":"tcgplayer", "format":"limited", "enabled":true},
+    {"id":"tcgplayer-premodern", "title":"TCGplayer — Premodern", "type":"tcgplayer", "format":"premodern", "enabled":true},
+    {"id":"mtggoldfish", "title":"MTGGoldfish — Articles", "type":"mtggoldfish", "enabled":true}
+  ]
+}
