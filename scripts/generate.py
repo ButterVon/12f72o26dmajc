@@ -263,17 +263,34 @@ def collect(source, robots, page):
     return tcg_items(page.evaluate(EXTRACT_CARDS), source['format'])
 
 
-def update(previous, candidates, now, cfg):
-    """Baseline existing cards, then accept only newly observed, recent article IDs."""
-    valid = [x for x in ordered(candidates) if date_value(x['published']) <= now + timedelta(days=1)]
+def valid_candidates(candidates, now):
+    valid = []
+    for item in candidates:
+        published = date_value(item['published'])
+        if published is not None and published <= now + timedelta(days=1):
+            valid.append(item)
     if not valid:
         raise SourceError('All article dates are invalid or implausibly in the future.')
+    return ordered(valid)
+
+
+def update(previous, candidates, now, cfg, *, test_latest=False):
+    """Normal collection, or explicitly seed one real article without resetting history."""
+    valid = valid_candidates(candidates, now)
     initial = previous.get('baseline') is None
     feed = dict(previous)
     seen = set(feed.get('seen', []))
     items = {item['id']: item for item in feed.get('items', [])}
+    # Old v1.0 state has no published_ids; retain its currently published IDs.
+    published_ids = set(feed.get('published_ids', [])) | set(items)
     if initial:
         feed['baseline'] = now.isoformat()
+    if test_latest:
+        latest = valid[0]
+        # The regular baseline includes *all* existing cards. Manual mode may
+        # intentionally publish a baseline article, but never reissue its ID.
+        incoming = [] if latest['id'] in published_ids else [latest]
+    elif initial:
         recent = [x for x in valid if date_value(x['published']) >= now - timedelta(days=cfg['initial_recent_days'])]
         incoming = recent[:cfg['initial_recent_count']]
     else:
@@ -281,8 +298,14 @@ def update(previous, candidates, now, cfg):
         incoming = [x for x in valid if x['id'] not in seen and date_value(x['published']) >= floor]
     for item in incoming:
         items[item['id']] = item
-    seen.update(x['id'] for x in valid)
-    feed.update({'seen': sorted(seen), 'items': ordered(items.values())[:cfg['max_items']], 'last_success': now.isoformat(), 'latest_title': valid[0]['title'], 'latest_date': valid[0]['published'], 'last_error': '', 'new_count': len(incoming)})
+    # On an initialized feed, testing only consumes the selected item. Other
+    # newly discovered articles remain eligible for the next scheduled run.
+    seen.update(x['id'] for x in (valid[:1] if test_latest and not initial else valid))
+    published_ids.update(x['id'] for x in incoming)
+    retained = ordered(items.values())[:cfg['max_items']]
+    if test_latest and incoming and not any(x['id'] == incoming[0]['id'] for x in retained):
+        raise SourceError('The latest listed article is older than the retained feed history; refusing a test that would not appear in RSS.')
+    feed.update({'seen': sorted(seen), 'published_ids': sorted(published_ids), 'items': retained, 'last_success': now.isoformat(), 'latest_title': valid[0]['title'], 'latest_date': valid[0]['published'], 'last_error': '', 'new_count': len(incoming)})
     return feed
 
 
@@ -301,6 +324,16 @@ def validate_config(cfg):
             raise ValueError('enabled must be true or false')
     if not any(x['enabled'] for x in cfg['sources']):
         raise ValueError('At least one source must be enabled.')
+
+
+def select_collection_sources(active, test_source):
+    """Only collect the requested source; all enabled feeds are still rendered."""
+    if not test_source:
+        return active
+    selected = [src for src in active if src['id'] == test_source]
+    if not selected:
+        raise ValueError(f'Test source is unknown or disabled: {test_source}')
+    return selected
 
 
 def write_rss(path, source, data, base_url):
@@ -355,6 +388,7 @@ def main():
     parser.add_argument('--state', default='state.json')
     parser.add_argument('--output', default='public')
     parser.add_argument('--base-url', required=True)
+    parser.add_argument('--test-source', default='', help='Publish at most one latest real article from this enabled source; leave other sources unchanged.')
     args = parser.parse_args()
     cfg = json.loads(Path(args.config).read_text(encoding='utf-8'))
     validate_config(cfg)
@@ -372,13 +406,14 @@ def main():
     (output / 'feeds').mkdir(parents=True, exist_ok=True)
     (output / '.nojekyll').touch()
     active = [s for s in cfg['sources'] if s['enabled']]
+    collection_sources = select_collection_sources(active, args.test_source)
     statuses = []
     unavailable = {}
     with sync_playwright() as pw:
         browser = None
         page = None
         try:
-            for src in active:
+            for src in collection_sources:
                 previous = state['feeds'].get(src['id'], {})
                 try:
                     if src['type'] in unavailable:
@@ -393,23 +428,40 @@ def main():
                         context.route('**/*', lambda route: route.abort() if route.request.resource_type in ('image', 'media', 'font') else route.continue_())
                         page = context.new_page()
                     candidates = collect(src, robots, page)
-                    data = update(previous, candidates, now, cfg)
-                    message = f'{len(candidates)} validated, {data["new_count"]} newly eligible'
+                    data = update(previous, candidates, now, cfg, test_latest=bool(args.test_source))
+                    if args.test_source:
+                        if data['new_count']:
+                            message = f"TEST: 1 article added: {data['latest_title']} ({data['latest_date'][:10]})"
+                        else:
+                            message = f"TEST: latest article already published; no duplicate added: {data['latest_title']}"
+                    else:
+                        message = f'{len(candidates)} validated, {data["new_count"]} newly eligible'
                     print(src['id'] + ': ' + message, flush=True)
                     statuses.append((src['id'], message))
                 except Exception as exc:
                     message = tidy(str(exc), 300) or type(exc).__name__
+                    if args.test_source:
+                        # Fail the manual workflow rather than deploy an empty
+                        # or stale test and claim it succeeded. State is untouched.
+                        print(f'::error title={src["id"]}::{message}', flush=True)
+                        if os.environ.get('GITHUB_STEP_SUMMARY'):
+                            with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+                                out.write(f'## Manual test failed\n\n- **{src["id"]}**: {message}\n')
+                        return 1
                     if isinstance(exc, SourceUnavailable):
                         unavailable[src['type']] = message
                     data = dict(previous, last_error=message, new_count=0)
                     print(f'::warning title={src["id"]}::{message}', flush=True)
                     statuses.append((src['id'], 'ERROR: ' + message))
                 state['feeds'][src['id']] = data
-                write_rss(output / 'feeds' / (src['id'] + '.xml'), src, data, base_url)
                 time.sleep(2)
         finally:
             if browser:
                 browser.close()
+    # Pages replaces the entire published artifact, so include *every* enabled
+    # feed even when the manual test collected only one source.
+    for src in active:
+        write_rss(output / 'feeds' / (src['id'] + '.xml'), src, state['feeds'].get(src['id'], {}), base_url)
     write_index(output / 'index.html', cfg, state['feeds'], base_url, now)
     temp = state_path.with_suffix('.tmp')
     temp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
