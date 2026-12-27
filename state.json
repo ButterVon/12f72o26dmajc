@@ -53,13 +53,26 @@
         "edd4010e-e719-4818-a644-112b1e5a9431",
         "f935968f-2774-4ded-973f-8c66057d9ef6"
       ],
-      "items": [],
-      "last_success": "2026-12-27T18:14:31.235974+00:00",
+      "items": [
+        {
+          "id": "4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c",
+          "url": "https://www.tcgplayer.com/content/article/The-Best-Modern-Decks-in-Magic-The-Gathering-Right-Now-December-2026/4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c/",
+          "title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
+          "published": "2026-12-21T00:00:00+00:00",
+          "category": "Modern",
+          "author": "Luis Scott-Vargas",
+          "description": "",
+          "image": ""
+        }
+      ],
+      "last_success": "2026-12-27T18:22:03.505885+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
-      "new_count": 0,
-      "published_ids": []
+      "new_count": 1,
+      "published_ids": [
+        "4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c"
+      ]
     },
     "tcgplayer-commander": {
       "baseline": "2026-12-27T17:35:54.000727+00:00",
