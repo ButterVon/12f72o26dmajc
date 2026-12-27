@@ -63,10 +63,11 @@
           "author": "Luis Scott-Vargas",
           "description": "",
           "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-12/MTG-The-Best-Modern-Decks-In-Magic-The-Gathering-Right-Now-December-2026.jpg",
-          "image_type": "image/jpeg"
+          "image_type": "image/jpeg",
+          "image_length": 0
         }
       ],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T19:02:38.077707+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
@@ -77,11 +78,12 @@
       "latest_artwork": {
         "id": "4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c",
         "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-12/MTG-The-Best-Modern-Decks-In-Magic-The-Gathering-Right-Now-December-2026.jpg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       },
       "image_test": {
-        "run_id": "52154313406",
-        "created": "2026-12-27T18:43:56.912105+00:00",
+        "run_id": "52156562267",
+        "created": "2026-12-27T19:02:38.077707+00:00",
         "article": {
           "id": "4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c",
           "url": "https://www.tcgplayer.com/content/article/The-Best-Modern-Decks-in-Magic-The-Gathering-Right-Now-December-2026/4c140c3a-5d31-4cb3-ac1a-6b5a852cfd2c/",
@@ -90,7 +92,7 @@
           "category": "Modern",
           "author": "Luis Scott-Vargas",
           "description": "",
-          "image": "https://tcgplayer-cdn.tcgplayer.com/infinite/images/fallback/fallback-800x600_all@2x.jpg",
+          "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-12/MTG-The-Best-Modern-Decks-In-Magic-The-Gathering-Right-Now-December-2026.jpg",
           "image_type": "image/jpeg",
           "image_length": 0
         }
