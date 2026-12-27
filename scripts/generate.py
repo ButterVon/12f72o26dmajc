@@ -31,7 +31,7 @@ GOLDFISH_FEED = 'https://www.mtggoldfish.com/feed'
 GOLDFISH_HOME = 'https://www.mtggoldfish.com/articles'
 FORMATS = {'modern', 'commander', 'standard', 'pioneer', 'pauper', 'legacy', 'limited', 'premodern'}
 BOT = 'PlaneswalkerRSS'
-UA = BOT + '/1.2 (public article headline RSS collector)'
+UA = BOT + '/1.3 (public article headline RSS collector)'
 MAX_BYTES = 4_000_000
 ARTICLE_PATH = re.compile(r'^/content/article/[^/]+/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$', re.I)
 GOLDFISH_PATH = re.compile(r'^/articles/[^/]+/?$')
@@ -58,7 +58,9 @@ EXTRACT_CARDS = r'''() => [...document.querySelectorAll('[data-testid="GridCard_
     author: text('[data-testid="GridCard__GridArticleCard__author"]'),
     date: text('[data-testid="GridCard__GridArticleCard__date"]'),
     description: text('[data-testid="GridCard__GridArticleCard__description"]'),
-    image: image?.getAttribute('data-src') || image?.currentSrc || image?.getAttribute('src') || ''
+    image: image?.getAttribute('src') || '',
+    image_data: image?.getAttribute('data-src') || '',
+    image_current: image?.currentSrc || ''
   };
 }).filter(Boolean)'''
 
@@ -153,6 +155,15 @@ def safe_image(raw, source_type='tcgplayer', base=None):
         path = u.path.lower()
         if not path or path.endswith(('.svg', '.ico')) or any(x in path for x in ('placeholder', 'tracking-pixel', 'spacer.gif')):
             return ''
+        if source_type == 'tcgplayer':
+            filename = path.rsplit('/', 1)[-1]
+            # Reject branded fallback graphics, even when they came from a
+            # genuine article card or a saved V1.2 entry.
+            compact = re.sub(r'[^a-z0-9]', '', filename)
+            if any(word in compact for word in ('default', 'fallback', 'placeholder', 'noimage', 'missingimage', 'generic', 'tcgplayerlogo', 'tcgplayerbrand', 'socialshare', 'socialdefault', 'backupimage')):
+                return ''
+            if compact in ('tcgplayerjpg', 'tcgplayerpng', 'tcgplayerwebp', 'tcgplayerogjpg', 'tcgplayerogpng', 'logojpg', 'logopng'):
+                return ''
         return urlunsplit((u.scheme, u.netloc, u.path, u.query, ''))
     except (ValueError, KeyError):
         return ''
@@ -180,12 +191,15 @@ class ImageMetadata(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.og = []
         self.img = []
+        self.hero = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'meta' and (a.get('property') or a.get('name') or '').lower() in ('og:image', 'og:image:secure_url', 'twitter:image', 'twitter:image:src'):
             self.og.append(a.get('content') or '')
         if tag == 'img':
             self.img.append(a.get('data-src') or a.get('src') or '')
+            if 'image' in (a.get('class') or '').split() and a.get('alt'):
+                self.hero.append({'alt': a['alt'], 'src': a.get('src'), 'data': a.get('data-src')})
 
 
 def html_images(markup):
@@ -246,20 +260,105 @@ def probe_image(url, source_type, robots):
         return {}
 
 
-def enrich_image(row, source_type, robots, cached=None):
-    """Best-effort OG fallback and HEAD metadata; retain valid prior artwork."""
+def tcg_card_image(row, url):
+    """The publisher card's literal src is authoritative; lazy sources are secondary."""
+    offers = [safe_image(row.get(key), 'tcgplayer', url)
+              for key in ('image', 'image_data', 'image_current')]
+    # Prefer real promo artwork over a generic non-promo lazy-load source.
+    for candidate in offers:
+        if '/web/promo/' in urlsplit(candidate).path.lower():
+            return candidate
+    return next((candidate for candidate in offers if candidate), '')
+
+
+def title_key(value):
+    return ' '.join(re.findall(r'[a-z0-9]+', str(value or '').casefold()))
+
+
+def filename_matches_title(image, title):
+    """Require meaningful title overlap before accepting an unscoped OG image."""
+    words = set(title_key(title).split()) - {'the','a','an','of','in','on','at','for','to','with','and','is','mtg','magic','gathering'}
+    file_words = set(title_key(urlsplit(image).path.rsplit('/', 1)[-1]).split())
+    return bool(words) and len(words & file_words) >= max(1, (len(words) * 3 + 4) // 5)
+
+
+def match_tcg_hero(rows, row):
+    """Match the article's actual img.image alt to the published title."""
+    title = title_key(row['title'])
+    for entry in rows:
+        if title_key(entry.get('alt')) != title:
+            continue
+        url = tcg_card_image({'image': entry.get('src'), 'image_data': entry.get('data'), 'image_current': entry.get('current')}, row['url'])
+        if url:
+            return url
+    return ''
+
+
+TCG_HERO_JS = r"""() => [...document.querySelectorAll('img.image[alt]')].map(img => ({
+    alt: img.getAttribute('alt'), src: img.getAttribute('src'),
+    data: img.getAttribute('data-src'), current: img.currentSrc
+}))"""
+
+
+def tcg_article_artwork(row, robots, page=None):
+    """Use the matching article hero, never generic site-wide OG artwork."""
+    try:
+        robots.check(row['url'])
+        if page is not None:
+            response = page.goto(row['url'], wait_until='domcontentloaded', timeout=25000)
+            if response and response.status >= 400:
+                return ''
+            if canonical(page.url, TCG, ('www.tcgplayer.com','tcgplayer.com'), ARTICLE_PATH) != canonical(row['url'], TCG, ('www.tcgplayer.com','tcgplayer.com'), ARTICLE_PATH):
+                return ''
+            try:
+                page.get_by_alt_text(row['title'], exact=True).first.wait_for(state='attached', timeout=12000)
+            except Exception:
+                pass
+            hero = match_tcg_hero(page.evaluate(TCG_HERO_JS), row)
+            if hero:
+                return hero
+            # Inspect the already rendered page, not a second network request.
+            meta = html_images(page.content())
+        else:
+            meta = html_images(fetch(row['url'], MAX_BYTES).decode('utf-8', 'replace'))
+        hero = match_tcg_hero(meta.hero, row)
+        if hero:
+            return hero
+        return next((u for raw in meta.og if (u := safe_image(raw, 'tcgplayer', row['url'])) and filename_matches_title(u, row['title'])), '')
+    except Exception:
+        return ''
+
+
+def enrich_image(row, source_type, robots, cached=None, page=None):
+    """Prefer the actual article artwork to a generic social-share fallback."""
     row = dict(row)
     cached = cached or {}
-    url = safe_image(row.get('image'), source_type, row['url'])
-    if not url:
-        url = safe_image(cached.get('image'), source_type, row['url'])
-    if not url:
-        try:
-            robots.check(row['url'])
-            meta = html_images(fetch(row['url'], MAX_BYTES).decode('utf-8', 'replace'))
-            url = next((u for raw in meta.og if (u := safe_image(raw, source_type, row['url']))), '')
-        except Exception:
-            pass
+    original = row.get('image')
+    url = safe_image(original, source_type, row['url'])
+    if source_type == 'tcgplayer':
+        if page is not None and url and '/web/promo/' not in urlsplit(url).path.lower() and not filename_matches_title(url, row['title']):
+            # A card can carry a branded image with an unexpected filename.
+            # Confirm against the article hero instead of trusting that URL.
+            url = ''
+        if not url:
+            url = tcg_article_artwork(row, robots, page)
+        if not url:
+            prior = safe_image(cached.get('image'), source_type, row['url'])
+            if prior and filename_matches_title(prior, row['title']):
+                url = prior
+    else:
+        if not url:
+            url = safe_image(cached.get('image'), source_type, row['url'])
+        if not url:
+            try:
+                robots.check(row['url'])
+                meta = html_images(fetch(row['url'], MAX_BYTES).decode('utf-8', 'replace'))
+                url = next((u for raw in meta.og if (u := safe_image(raw, source_type, row['url']))), '')
+            except Exception:
+                pass
+    if url != original:
+        row.pop('image_type', None)
+        row.pop('image_length', None)
     row['image'] = url
     if url:
         if url == cached.get('image'):
@@ -282,7 +381,7 @@ def tcg_items(rows, category):
         if tidy(row.get('format')).lower() != category or tidy(row.get('game')).lower() != 'magic: the gathering':
             continue
         url, article_id = link
-        result[article_id] = {'id': article_id, 'url': url, 'title': title, 'published': published.isoformat(), 'category': category.title(), 'author': tidy(row.get('author'), 120), 'description': tidy(row.get('description'), 220), 'image': safe_image(row.get('image'), 'tcgplayer', url)}
+        result[article_id] = {'id': article_id, 'url': url, 'title': title, 'published': published.isoformat(), 'category': category.title(), 'author': tidy(row.get('author'), 120), 'description': tidy(row.get('description'), 220), 'image': tcg_card_image(row, url)}
     if not result:
         raise SourceError('No valid dated MTG article cards matching this category; preserving existing feed.')
     return ordered(result.values())
@@ -394,7 +493,7 @@ def collect(source, robots, page, previous=None, cfg=None, now=None, test_mode=F
     expected = source['format'] + ' articles'
     page.get_by_role('heading', name=re.compile('^' + re.escape(expected) + '$', re.I)).first.wait_for(state='visible', timeout=15_000)
     cards = tcg_items(page.evaluate(EXTRACT_CARDS), source['format'])
-    return prepare_artwork(cards, source, robots, previous, cfg, now, test_mode)
+    return prepare_artwork(cards, source, robots, previous, cfg, now, test_mode, page=page)
 
 
 def valid_candidates(candidates, now):
@@ -408,7 +507,7 @@ def valid_candidates(candidates, now):
     return ordered(valid)
 
 
-def prepare_artwork(cards, source, robots, previous, cfg, now, test_mode):
+def prepare_artwork(cards, source, robots, previous, cfg, now, test_mode, page=None):
     if cfg is None or now is None:
         return cards
     previous = previous or {}
@@ -424,7 +523,7 @@ def prepare_artwork(cards, source, robots, previous, cfg, now, test_mode):
         draft = update(previous, cards, now, cfg)
         old_ids = set(known) | set(previous.get('published_ids', []))
         eligible += [x for x in draft['items'] if x['id'] not in old_ids and x['id'] != valid[0]['id']]
-    enriched = {x['id']: enrich_image(x, source['type'], robots, known.get(x['id'])) for x in eligible[:3]}
+    enriched = {x['id']: enrich_image(x, source['type'], robots, known.get(x['id']), page=page) for x in eligible[:3]}
     return [enriched.get(x['id'], x) for x in cards]
 
 
@@ -501,7 +600,7 @@ def update(previous, candidates, now, cfg, *, test_latest=False):
     # all original article metadata and stable GUIDs.
     for row in valid:
         existing = items.get(row['id'])
-        if existing and row.get('image') and (not existing.get('image') or row.get('image_length') or row.get('image_type')):
+        if existing and row.get('image') and (existing.get('image') != row.get('image') or row.get('image_length') or row.get('image_type')):
             items[row['id']] = merge_artwork(existing, row)
     feed['latest_artwork'] = artwork_fields(valid[0])
     # On an initialized feed, testing only consumes the selected item. Other
@@ -585,6 +684,16 @@ def write_rss(path, source, data, base_url, now=None):
                 ET.SubElement(item, 'enclosure', {'url': image, 'type': mime, 'length': str(size)})
     ET.indent(root)
     ET.ElementTree(root).write(path, encoding='utf-8', xml_declaration=True)
+    # Catch malformed XML before publishing and surface empty feeds in logs.
+    checked = ET.parse(path)
+    entries = checked.findall('channel/item')
+    images = sum(e.find(f'{{{XML_MEDIA}}}thumbnail') is not None for e in entries)
+    print(f"RSS {source['id']}: {len(entries)} entries, {images} with artwork" + (' (empty; waiting for a new article)' if not entries else ''), flush=True)
+    if test:
+        artwork = checked.find(f'channel/item/{{{XML_MEDIA}}}thumbnail')
+        if artwork is not None:
+            print(f"Artwork test image: {artwork.get('url')}", flush=True)
+
 
 
 def write_index(path, cfg, state, base_url, now):
