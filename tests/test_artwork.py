@@ -62,10 +62,10 @@ class ArtworkTests(unittest.TestCase):
     def test_open_graph_fallback_uses_robots_and_no_body_republication(self):
         artless = dict(card(), image='', image_length=0, image_type='')
         robots = MagicMock()
-        markup = b'<html><meta property="og:image" content="https://mktg-assets.tcgplayer.com/og.jpg"><body>Private fixture full story</body></html>'
+        markup = b'<html><meta property="og:image" content="https://mktg-assets.tcgplayer.com/fixture-modern-news-decks.jpg"><body>Private fixture full story</body></html>'
         with patch.object(g, 'fetch', return_value=markup), patch.object(g, 'probe_image', return_value={'image_type':'image/jpeg','image_length':555}):
             enriched = g.enrich_image(artless, 'tcgplayer', robots)
-        self.assertEqual(enriched['image'], 'https://mktg-assets.tcgplayer.com/og.jpg')
+        self.assertEqual(enriched['image'], 'https://mktg-assets.tcgplayer.com/fixture-modern-news-decks.jpg')
         self.assertEqual(enriched['image_length'], 555)
         self.assertEqual(enriched['description'], artless['description'])
         robots.check.assert_called_once_with(artless['url'])
@@ -144,5 +144,48 @@ class ArtworkTests(unittest.TestCase):
             self.assertEqual(len(files),9)
             self.assertTrue(ET.parse(path/'public'/'feeds'/'tcgplayer-modern.xml').findtext('channel/item/guid').endswith('artwork-test:42'))
             self.assertIn('ARTWORK TEST:',(path/'summary.md').read_text())
+
+    def test_user_supplied_card_src_preferred_over_default(self):
+        title = 'The Best Modern Decks in Magic: The Gathering Right Now (December 2026)'
+        slug = 'MTG-The-Best-Modern-Decks-In-Magic-The-Gathering-Right-Now-December-2026.jpg'
+        expected = 'https://mktg-assets.tcgplayer.com/fit-in/750x4000/filters:quality(75)/web/promo/2026-12/' + slug
+        default = 'https://mktg-assets.tcgplayer.com/default-tcgplayer.jpg'
+        item = fixture.row(title=title, image=expected, image_data=default, image_current=default)
+        self.assertEqual(g.tcg_items([item], 'modern')[0]['image'], expected)
+        self.assertEqual(g.safe_image(default), '')
+        item['image'] = default
+        item['image_data'] = expected
+        self.assertEqual(g.tcg_items([item], 'modern')[0]['image'], expected)
+
+    def test_user_supplied_article_hero_beats_generic_og(self):
+        title = 'The Best Modern Decks in Magic: The Gathering Right Now (December 2026)'
+        image = 'https://mktg-assets.tcgplayer.com/fit-in/1000x1000/filters:quality(75)/web/promo/2026-12/MTG-The-Best-Modern-Decks-In-Magic-The-Gathering-Right-Now-December-2026.jpg'
+        raw = f'<meta property="og:image" content="https://mktg-assets.tcgplayer.com/tcgplayer-default.jpg"><img class="image" src="{image}" alt="{title}">'
+        row = g.tcg_items([fixture.row(title=title, image='')], 'modern')[0]
+        with patch.object(g,'fetch',return_value=raw.encode()), patch.object(g,'probe_image',return_value={}):
+            result=g.enrich_image(row,'tcgplayer',MagicMock())
+        self.assertEqual(result['image'],image)
+
+    def test_rendered_hero_fallback_replaces_unmatched_card(self):
+        page=MagicMock()
+        row=dict(card(),image='https://mktg-assets.tcgplayer.com/brandgraphic.jpg')
+        page.url=row['url']
+        page.goto.return_value.status=200
+        image='https://mktg-assets.tcgplayer.com/web/promo/2026-12/fixture-article.jpg'
+        page.evaluate.return_value=[{'alt':'Unrelated image','src':'https://mktg-assets.tcgplayer.com/other.jpg'},{'alt':row['title'],'src':image}]
+        with patch.object(g,'probe_image',return_value={}):
+            result=g.enrich_image(row,'tcgplayer',MagicMock(),page=page)
+        self.assertEqual(result['image'],image)
+        self.assertNotIn('image_length',result)
+
+    def test_generic_og_and_unmatched_legacy_cache_rejected(self):
+        row=dict(card(),image='',image_length=0)
+        meta=b'<meta property="og:image" content="https://mktg-assets.tcgplayer.com/web/promo/2026-12/brandgraphic.jpg">'
+        cached={'image':'https://mktg-assets.tcgplayer.com/brandgraphic.jpg'}
+        with patch.object(g,'fetch',return_value=meta),patch.object(g,'probe_image') as probe:
+            result=g.enrich_image(row,'tcgplayer',MagicMock(),cached)
+        self.assertEqual(result['image'],'')
+        probe.assert_not_called()
+
 if __name__=='__main__':
     unittest.main()
