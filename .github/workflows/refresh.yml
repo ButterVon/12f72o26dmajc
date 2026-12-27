@@ -2,6 +2,27 @@ name: Refresh and publish RSS
 
 on:
   workflow_dispatch:
+    inputs:
+      publish_test_article:
+        description: 'Publish the latest real article from one source (one-time test)'
+        required: false
+        type: boolean
+        default: false
+      test_source:
+        description: 'Source to test (ignored if the checkbox is off)'
+        type: choice
+        required: true
+        default: tcgplayer-modern
+        options:
+          - tcgplayer-modern
+          - tcgplayer-commander
+          - tcgplayer-standard
+          - tcgplayer-pioneer
+          - tcgplayer-pauper
+          - tcgplayer-legacy
+          - tcgplayer-limited
+          - tcgplayer-premodern
+          - mtggoldfish
   schedule:
     - cron: '17 * * * *' # Hourly; offset from the top of the hour.
   push:
@@ -48,7 +69,15 @@ jobs:
       - name: Collect articles and generate RSS
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python scripts/generate.py --base-url "$PAGES_BASE_URL"
+          PUBLISH_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_test_article }}
+          TEST_SOURCE: ${{ inputs.test_source }}
+        shell: bash
+        run: |
+          args=(--base-url "$PAGES_BASE_URL")
+          if [[ "$PUBLISH_TEST" == "true" ]]; then
+            args+=(--test-source "${TEST_SOURCE:-tcgplayer-modern}")
+          fi
+          python scripts/generate.py "${args[@]}"
       - name: Persist article history
         shell: bash
         run: bash scripts/state.sh save
