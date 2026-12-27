@@ -67,7 +67,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-27T19:02:38.077707+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
@@ -151,7 +151,7 @@
         "fcabc533-b925-462d-b7a3-beade2ba0f94"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "What's the Deal With the New Commander Format Update?",
       "latest_date": "2026-12-16T00:00:00+00:00",
       "last_error": "",
@@ -160,7 +160,8 @@
       "latest_artwork": {
         "id": "51c83c71-822c-479c-8b1b-0c53a5a47bbf",
         "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-12/MTG-What-s-the-Deal-With-Commander-s-New-Format-Update.jpg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       }
     },
     "tcgplayer-standard": {
@@ -216,7 +217,7 @@
         "fd7175e6-5083-4897-a4af-c91aecfe67bb"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "The Best Standard Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-15T00:00:00+00:00",
       "last_error": "",
@@ -225,7 +226,8 @@
       "latest_artwork": {
         "id": "36f34a03-bb04-496c-81b6-5b9b311e66c3",
         "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-The-Best-Standard-Decks-In-Magic-The-Gathering-December-2026.jpeg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       }
     },
     "tcgplayer-pioneer": {
@@ -281,7 +283,7 @@
         "fd462dd4-9db8-4d72-8816-399cdb3551a8"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "What's the Best Deck in Pioneer/Explorer MTG Right Now?",
       "latest_date": "2024-12-06T00:00:00+00:00",
       "last_error": "",
@@ -345,7 +347,7 @@
         "feabe054-8f67-49d1-8210-9d385c0c3253"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "The Best Pauper Decks in Magic: The Gathering Right Now (November 2026)",
       "latest_date": "2026-12-02T00:00:00+00:00",
       "last_error": "",
@@ -354,7 +356,8 @@
       "latest_artwork": {
         "id": "c3ec1b6e-6374-47e3-b862-674f22b22cc9",
         "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-The-Best-Pauper-Decks-in-Magic-The-Gathering-Right-Now-November-2026.jpg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       }
     },
     "tcgplayer-legacy": {
@@ -410,7 +413,7 @@
         "fdbdfa0d-77d0-4043-8aba-ba3e38edaf27"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "What's the Best Deck in MTG Legacy Right Now? Eternal Weekend Edition!",
       "latest_date": "2025-08-22T00:00:00+00:00",
       "last_error": "",
@@ -419,7 +422,8 @@
       "latest_artwork": {
         "id": "f2a31efc-440d-4033-aff1-e1d2deaffeba",
         "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-What-s-the-Best-Deck-in-Magic-The-Gathering-Legacy-Right-Now-Eternal-Weekend-Edition.jpg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       }
     },
     "tcgplayer-limited": {
@@ -475,7 +479,7 @@
         "ee2ed929-f63e-4c55-9d2b-a3e6a97a2f09"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "Magic: The Gathering | Star Trek Limited Set Review: Red",
       "latest_date": "2026-11-06T00:00:00+00:00",
       "last_error": "",
@@ -494,7 +498,7 @@
         "deff5d6e-754f-46c5-ba6e-252356da461e"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "The Best Premodern Decks In Magic: The Gathering Right Now (August 2026)",
       "latest_date": "2026-08-27T00:00:00+00:00",
       "last_error": "",
@@ -503,7 +507,8 @@
       "latest_artwork": {
         "id": "4868f94d-6ac6-4a45-8407-1239ee8c4a2b",
         "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-05/MTG-The-Best-Premodern-Decks-In-Magic-The-Gathering-Right-Now.jpg",
-        "image_type": "image/jpeg"
+        "image_type": "image/jpeg",
+        "image_length": 0
       }
     },
     "mtggoldfish": {
@@ -536,7 +541,7 @@
         "https://www.mtggoldfish.com/articles/weekly-update-dec-20-these-decks-should-be-illegal"
       ],
       "items": [],
-      "last_success": "2026-12-27T18:56:57.242564+00:00",
+      "last_success": "2026-12-27T22:15:19.611855+00:00",
       "latest_title": "Single Scoop: Opponents Hate To See This Tree on the Holidays",
       "latest_date": "2026-12-26T16:00:00+00:00",
       "last_error": "",
