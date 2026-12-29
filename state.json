@@ -67,7 +67,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
@@ -151,7 +151,7 @@
         "fcabc533-b925-462d-b7a3-beade2ba0f94"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "What's the Deal With the New Commander Format Update?",
       "latest_date": "2026-12-16T00:00:00+00:00",
       "last_error": "",
@@ -217,7 +217,7 @@
         "fd7175e6-5083-4897-a4af-c91aecfe67bb"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "The Best Standard Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-15T00:00:00+00:00",
       "last_error": "",
@@ -283,7 +283,7 @@
         "fd462dd4-9db8-4d72-8816-399cdb3551a8"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "What's the Best Deck in Pioneer/Explorer MTG Right Now?",
       "latest_date": "2024-12-06T00:00:00+00:00",
       "last_error": "",
@@ -304,6 +304,7 @@
         "0ebb74d6-9a35-4548-a109-877c4c814c49",
         "0f531477-11cf-40b1-974f-fd3201317ce3",
         "163a4088-22d2-4240-b270-67d07a19866a",
+        "2cd2e1bd-6a1c-4f26-bdc9-e2de6b513c31",
         "33d4ed5d-c455-4723-a2ac-fb6fd1cc3a04",
         "36f36252-cd72-49e4-831e-98969473e198",
         "3b3e71d0-020b-4e89-87c9-4c67756cff0a",
@@ -346,18 +347,31 @@
         "fadc9c56-93a9-4c0d-8af3-83ddde4e75b0",
         "feabe054-8f67-49d1-8210-9d385c0c3253"
       ],
-      "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
-      "latest_title": "The Best Pauper Decks in Magic: The Gathering Right Now (November 2026)",
-      "latest_date": "2026-12-02T00:00:00+00:00",
+      "items": [
+        {
+          "id": "2cd2e1bd-6a1c-4f26-bdc9-e2de6b513c31",
+          "url": "https://www.tcgplayer.com/content/article/The-Best-Pauper-Decks-in-Magic-The-Gathering-Right-Now-December-2026/2cd2e1bd-6a1c-4f26-bdc9-e2de6b513c31/",
+          "title": "The Best Pauper Decks in Magic: The Gathering Right Now (December 2026)",
+          "published": "2026-12-28T00:00:00+00:00",
+          "category": "Pauper",
+          "author": "Alex Ullman",
+          "description": "Spellstutter Sprite is soaring to new heights.",
+          "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-The-Best-Pauper-Decks-in-Magic-The-Gathering-Right-Now-December-2026.jpg",
+          "image_type": "image/jpeg"
+        }
+      ],
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
+      "latest_title": "The Best Pauper Decks in Magic: The Gathering Right Now (December 2026)",
+      "latest_date": "2026-12-28T00:00:00+00:00",
       "last_error": "",
-      "new_count": 0,
-      "published_ids": [],
+      "new_count": 1,
+      "published_ids": [
+        "2cd2e1bd-6a1c-4f26-bdc9-e2de6b513c31"
+      ],
       "latest_artwork": {
-        "id": "c3ec1b6e-6374-47e3-b862-674f22b22cc9",
-        "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-The-Best-Pauper-Decks-in-Magic-The-Gathering-Right-Now-November-2026.jpg",
-        "image_type": "image/jpeg",
-        "image_length": 0
+        "id": "2cd2e1bd-6a1c-4f26-bdc9-e2de6b513c31",
+        "image": "https://mktg-assets.tcgplayer.com/content/opengraph/MTG-The-Best-Pauper-Decks-in-Magic-The-Gathering-Right-Now-December-2026.jpg",
+        "image_type": "image/jpeg"
       }
     },
     "tcgplayer-legacy": {
@@ -413,7 +427,7 @@
         "fdbdfa0d-77d0-4043-8aba-ba3e38edaf27"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "What's the Best Deck in MTG Legacy Right Now? Eternal Weekend Edition!",
       "latest_date": "2025-08-22T00:00:00+00:00",
       "last_error": "",
@@ -479,7 +493,7 @@
         "ee2ed929-f63e-4c55-9d2b-a3e6a97a2f09"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "Magic: The Gathering | Star Trek Limited Set Review: Red",
       "latest_date": "2026-11-06T00:00:00+00:00",
       "last_error": "",
@@ -498,7 +512,7 @@
         "deff5d6e-754f-46c5-ba6e-252356da461e"
       ],
       "items": [],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "The Best Premodern Decks In Magic: The Gathering Right Now (August 2026)",
       "latest_date": "2026-08-27T00:00:00+00:00",
       "last_error": "",
@@ -553,7 +567,8 @@
           "author": "mtggoldfish",
           "description": "The crew wraps up 2026 by giving Magic its report card!",
           "image": "https://images1.mtggoldfish.com/featured_images/11879/Podcast_Thumb_620_featured.webp",
-          "image_type": "image/webp"
+          "image_type": "image/webp",
+          "image_length": 0
         },
         {
           "id": "https://www.mtggoldfish.com/articles/channel-fireball-1995-vs-mono-black-necro-1996-best-standard-deck-ever-top-32",
@@ -578,11 +593,11 @@
           "image_type": "image/webp"
         }
       ],
-      "last_success": "2026-12-28T20:50:21.096343+00:00",
+      "last_success": "2026-12-29T03:42:41.684440+00:00",
       "latest_title": "Podcast 620: Grading Magic in 2026",
       "latest_date": "2026-12-28T20:13:57+00:00",
       "last_error": "",
-      "new_count": 2,
+      "new_count": 0,
       "published_ids": [
         "https://www.mtggoldfish.com/articles/channel-fireball-1995-vs-mono-black-necro-1996-best-standard-deck-ever-top-32",
         "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
@@ -591,7 +606,8 @@
       "latest_artwork": {
         "id": "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
         "image": "https://images1.mtggoldfish.com/featured_images/11879/Podcast_Thumb_620_featured.webp",
-        "image_type": "image/webp"
+        "image_type": "image/webp",
+        "image_length": 0
       }
     }
   }
