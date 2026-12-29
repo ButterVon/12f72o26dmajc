@@ -67,7 +67,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
@@ -135,6 +135,7 @@
         "8b790fe1-a357-48b5-9705-0917ab6ed1eb",
         "8d94d30e-210f-4115-a8cf-438b563106b7",
         "9cc2defd-2da8-4f5c-a7c3-3af6a1565bcf",
+        "a0275489-a13e-455e-8b7b-5a623f6b4f8e",
         "a5f8ddfc-3345-4608-8977-ae3828fe5206",
         "ab4a1217-7a97-4a4a-8ed7-2adc01c8a058",
         "b1b674de-fec8-42ee-8880-c24e17d5ebef",
@@ -150,18 +151,29 @@
         "fc616910-2f76-43c9-8917-573a43d1b30d",
         "fcabc533-b925-462d-b7a3-beade2ba0f94"
       ],
-      "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
-      "latest_title": "What's the Deal With the New Commander Format Update?",
-      "latest_date": "2026-12-16T00:00:00+00:00",
+      "items": [
+        {
+          "id": "a0275489-a13e-455e-8b7b-5a623f6b4f8e",
+          "url": "https://www.tcgplayer.com/content/article/All-17-Magic-The-Gathering-Commander-Precon-Decks-Ranked-2026/a0275489-a13e-455e-8b7b-5a623f6b4f8e/",
+          "title": "All 17 Magic: The Gathering Commander Precon Decks, Ranked (2026)",
+          "published": "2026-12-29T00:00:00+00:00",
+          "category": "Commander",
+          "author": "Jason Coles",
+          "description": "Going through the most commanding options from this year.",
+          "image": ""
+        }
+      ],
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
+      "latest_title": "All 17 Magic: The Gathering Commander Precon Decks, Ranked (2026)",
+      "latest_date": "2026-12-29T00:00:00+00:00",
       "last_error": "",
-      "new_count": 0,
-      "published_ids": [],
+      "new_count": 1,
+      "published_ids": [
+        "a0275489-a13e-455e-8b7b-5a623f6b4f8e"
+      ],
       "latest_artwork": {
-        "id": "51c83c71-822c-479c-8b1b-0c53a5a47bbf",
-        "image": "https://mktg-assets.tcgplayer.com/web/promo/2026-12/MTG-What-s-the-Deal-With-Commander-s-New-Format-Update.jpg",
-        "image_type": "image/jpeg",
-        "image_length": 0
+        "id": "a0275489-a13e-455e-8b7b-5a623f6b4f8e",
+        "image": ""
       }
     },
     "tcgplayer-standard": {
@@ -217,7 +229,7 @@
         "fd7175e6-5083-4897-a4af-c91aecfe67bb"
       ],
       "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "The Best Standard Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-15T00:00:00+00:00",
       "last_error": "",
@@ -283,7 +295,7 @@
         "fd462dd4-9db8-4d72-8816-399cdb3551a8"
       ],
       "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "What's the Best Deck in Pioneer/Explorer MTG Right Now?",
       "latest_date": "2024-12-06T00:00:00+00:00",
       "last_error": "",
@@ -361,7 +373,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "The Best Pauper Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-28T00:00:00+00:00",
       "last_error": "",
@@ -429,7 +441,7 @@
         "fdbdfa0d-77d0-4043-8aba-ba3e38edaf27"
       ],
       "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "What's the Best Deck in MTG Legacy Right Now? Eternal Weekend Edition!",
       "latest_date": "2025-08-22T00:00:00+00:00",
       "last_error": "",
@@ -495,7 +507,7 @@
         "ee2ed929-f63e-4c55-9d2b-a3e6a97a2f09"
       ],
       "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "Magic: The Gathering | Star Trek Limited Set Review: Red",
       "latest_date": "2026-11-06T00:00:00+00:00",
       "last_error": "",
@@ -514,7 +526,7 @@
         "deff5d6e-754f-46c5-ba6e-252356da461e"
       ],
       "items": [],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
       "latest_title": "The Best Premodern Decks In Magic: The Gathering Right Now (August 2026)",
       "latest_date": "2026-08-27T00:00:00+00:00",
       "last_error": "",
@@ -535,6 +547,7 @@
         "https://www.mtggoldfish.com/articles/channel-fireball-1995-vs-mono-black-necro-1996-best-standard-deck-ever-top-32",
         "https://www.mtggoldfish.com/articles/commander-clash-podcast-282-instant-speed-in-commander",
         "https://www.mtggoldfish.com/articles/commander-clash-podcast-282-we-react-to-griselbrand-and-sylvan-primordial-unbannings",
+        "https://www.mtggoldfish.com/articles/commander-clash-podcast-284-the-best-worst-of-2026",
         "https://www.mtggoldfish.com/articles/i-played-thousands-of-games-of-magic-this-year-here-are-the-best",
         "https://www.mtggoldfish.com/articles/mono-blue-tempo-2018-vs-esper-raffine-2022-best-standard-deck-ever-top-32",
         "https://www.mtggoldfish.com/articles/much-abrew-standard-but-colors-are-banned",
@@ -549,6 +562,7 @@
         "https://www.mtggoldfish.com/articles/single-scoop-grixis-is-so-back-and-hates-your-lands",
         "https://www.mtggoldfish.com/articles/single-scoop-jace-pioneer-sculptor",
         "https://www.mtggoldfish.com/articles/single-scoop-opponents-hate-to-see-this-tree-on-the-holidays",
+        "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
         "https://www.mtggoldfish.com/articles/the-power-of-pauper-the-year-that-was",
         "https://www.mtggoldfish.com/articles/the-power-of-pauper-top-5-pauper-cards-of-2026",
         "https://www.mtggoldfish.com/articles/these-decks-should-be-illegal-commander-clash-s20-e31",
@@ -560,6 +574,28 @@
         "https://www.mtggoldfish.com/articles/weekly-update-dec-27-ranking-all-commander-decks-from-2026"
       ],
       "items": [
+        {
+          "id": "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
+          "url": "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
+          "title": "Single Scoop: Summoner's Grimoire Can Only Lead to Unfair Things",
+          "published": "2026-12-29T16:00:04+00:00",
+          "category": "Articles",
+          "author": "TheAsianAvenger",
+          "description": "Summoner's Grimoire could be a beefed up Elvish Piper when paired with enchantment creatures!",
+          "image": "https://images1.mtggoldfish.com/featured_images/11877/hit_it1_featured.webp",
+          "image_type": "image/webp"
+        },
+        {
+          "id": "https://www.mtggoldfish.com/articles/commander-clash-podcast-284-the-best-worst-of-2026",
+          "url": "https://www.mtggoldfish.com/articles/commander-clash-podcast-284-the-best-worst-of-2026",
+          "title": "Commander Clash Podcast 284: The Best & Worst of 2026",
+          "published": "2026-12-29T16:00:02+00:00",
+          "category": "Articles",
+          "author": "mtggoldfish",
+          "description": "The Commander Clash crew looks back at the highs and lows of 2026 and hands out this year's Commander Awards!",
+          "image": "https://images1.mtggoldfish.com/featured_images/11876/Best_and_Worst_of_2026_featured.webp",
+          "image_type": "image/webp"
+        },
         {
           "id": "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
           "url": "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
@@ -595,21 +631,22 @@
           "image_type": "image/webp"
         }
       ],
-      "last_success": "2026-12-29T12:31:28.238807+00:00",
-      "latest_title": "Podcast 620: Grading Magic in 2026",
-      "latest_date": "2026-12-28T20:13:57+00:00",
+      "last_success": "2026-12-29T20:47:00.401427+00:00",
+      "latest_title": "Single Scoop: Summoner's Grimoire Can Only Lead to Unfair Things",
+      "latest_date": "2026-12-29T16:00:04+00:00",
       "last_error": "",
-      "new_count": 0,
+      "new_count": 2,
       "published_ids": [
         "https://www.mtggoldfish.com/articles/channel-fireball-1995-vs-mono-black-necro-1996-best-standard-deck-ever-top-32",
+        "https://www.mtggoldfish.com/articles/commander-clash-podcast-284-the-best-worst-of-2026",
         "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
+        "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
         "https://www.mtggoldfish.com/articles/weekly-update-dec-27-ranking-all-commander-decks-from-2026"
       ],
       "latest_artwork": {
-        "id": "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
-        "image": "https://images1.mtggoldfish.com/featured_images/11879/Podcast_Thumb_620_featured.webp",
-        "image_type": "image/webp",
-        "image_length": 0
+        "id": "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
+        "image": "https://images1.mtggoldfish.com/featured_images/11877/hit_it1_featured.webp",
+        "image_type": "image/webp"
       }
     }
   }
