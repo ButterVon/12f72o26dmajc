@@ -67,7 +67,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "The Best Modern Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-21T00:00:00+00:00",
       "last_error": "",
@@ -163,7 +163,7 @@
           "image": ""
         }
       ],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "All 17 Magic: The Gathering Commander Precon Decks, Ranked (2026)",
       "latest_date": "2026-12-29T00:00:00+00:00",
       "last_error": "",
@@ -229,7 +229,7 @@
         "fd7175e6-5083-4897-a4af-c91aecfe67bb"
       ],
       "items": [],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "The Best Standard Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-15T00:00:00+00:00",
       "last_error": "",
@@ -295,7 +295,7 @@
         "fd462dd4-9db8-4d72-8816-399cdb3551a8"
       ],
       "items": [],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "What's the Best Deck in Pioneer/Explorer MTG Right Now?",
       "latest_date": "2024-12-06T00:00:00+00:00",
       "last_error": "",
@@ -373,7 +373,7 @@
           "image_length": 0
         }
       ],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "The Best Pauper Decks in Magic: The Gathering Right Now (December 2026)",
       "latest_date": "2026-12-28T00:00:00+00:00",
       "last_error": "",
@@ -441,7 +441,7 @@
         "fdbdfa0d-77d0-4043-8aba-ba3e38edaf27"
       ],
       "items": [],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "What's the Best Deck in MTG Legacy Right Now? Eternal Weekend Edition!",
       "latest_date": "2025-08-22T00:00:00+00:00",
       "last_error": "",
@@ -507,7 +507,7 @@
         "ee2ed929-f63e-4c55-9d2b-a3e6a97a2f09"
       ],
       "items": [],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "Magic: The Gathering | Star Trek Limited Set Review: Red",
       "latest_date": "2026-11-06T00:00:00+00:00",
       "last_error": "",
@@ -526,7 +526,7 @@
         "deff5d6e-754f-46c5-ba6e-252356da461e"
       ],
       "items": [],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
       "latest_title": "The Best Premodern Decks In Magic: The Gathering Right Now (August 2026)",
       "latest_date": "2026-08-27T00:00:00+00:00",
       "last_error": "",
@@ -562,10 +562,12 @@
         "https://www.mtggoldfish.com/articles/single-scoop-eye-ve-got-my-eye-on-pioneer",
         "https://www.mtggoldfish.com/articles/single-scoop-grixis-is-so-back-and-hates-your-lands",
         "https://www.mtggoldfish.com/articles/single-scoop-jace-pioneer-sculptor",
+        "https://www.mtggoldfish.com/articles/single-scoop-oh-how-i-ve-missed-raffine",
         "https://www.mtggoldfish.com/articles/single-scoop-opponents-hate-to-see-this-tree-on-the-holidays",
         "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
         "https://www.mtggoldfish.com/articles/the-power-of-pauper-the-year-that-was",
         "https://www.mtggoldfish.com/articles/the-power-of-pauper-top-5-pauper-cards-of-2026",
+        "https://www.mtggoldfish.com/articles/the-power-of-pauper-what-to-expect-in-2027",
         "https://www.mtggoldfish.com/articles/the-top-10-most-powerful-commanders-of-2026",
         "https://www.mtggoldfish.com/articles/these-decks-should-be-illegal-commander-clash-s20-e31",
         "https://www.mtggoldfish.com/articles/this-week-in-legacy-2026-legacy-retrospect",
@@ -578,6 +580,28 @@
         "https://www.mtggoldfish.com/articles/weekly-update-dec-27-ranking-all-commander-decks-from-2026"
       ],
       "items": [
+        {
+          "id": "https://www.mtggoldfish.com/articles/single-scoop-oh-how-i-ve-missed-raffine",
+          "url": "https://www.mtggoldfish.com/articles/single-scoop-oh-how-i-ve-missed-raffine",
+          "title": "Single Scoop: Oh How I've Missed Raffine",
+          "published": "2026-12-31T16:00:01+00:00",
+          "category": "Articles",
+          "author": "TheAsianAvenger",
+          "description": "Raffine once dominated Standard and I'm excited to play with him again!",
+          "image": "https://images1.mtggoldfish.com/featured_images/11880/raffine_featured.webp",
+          "image_type": "image/webp"
+        },
+        {
+          "id": "https://www.mtggoldfish.com/articles/the-power-of-pauper-what-to-expect-in-2027",
+          "url": "https://www.mtggoldfish.com/articles/the-power-of-pauper-what-to-expect-in-2027",
+          "title": "The Power of Pauper: What to Expect in 2027",
+          "published": "2026-12-31T16:00:00+00:00",
+          "category": "Articles",
+          "author": "Joe Dyer",
+          "description": "Joe Dyer looks ahead to Pauper in 2027!",
+          "image": "https://images1.mtggoldfish.com/featured_images/11857/what_to_expect_in_2027_featured.webp",
+          "image_type": "image/webp"
+        },
         {
           "id": "https://www.mtggoldfish.com/articles/this-week-in-legacy-the-year-ahead",
           "url": "https://www.mtggoldfish.com/articles/this-week-in-legacy-the-year-ahead",
@@ -680,27 +704,28 @@
           "image_type": "image/webp"
         }
       ],
-      "last_success": "2026-12-31T15:17:23.732069+00:00",
-      "latest_title": "This Week in Legacy: The Year Ahead",
-      "latest_date": "2026-12-30T16:00:01+00:00",
+      "last_success": "2026-12-31T21:27:30.846728+00:00",
+      "latest_title": "Single Scoop: Oh How I've Missed Raffine",
+      "latest_date": "2026-12-31T16:00:01+00:00",
       "last_error": "",
-      "new_count": 0,
+      "new_count": 2,
       "published_ids": [
         "https://www.mtggoldfish.com/articles/against-the-odds-i-made-my-sideboard-my-hand-standard",
         "https://www.mtggoldfish.com/articles/channel-fireball-1995-vs-mono-black-necro-1996-best-standard-deck-ever-top-32",
         "https://www.mtggoldfish.com/articles/commander-clash-podcast-284-the-best-worst-of-2026",
         "https://www.mtggoldfish.com/articles/podcast-620-grading-magic-in-2026",
+        "https://www.mtggoldfish.com/articles/single-scoop-oh-how-i-ve-missed-raffine",
         "https://www.mtggoldfish.com/articles/single-scoop-summoner-s-grimoire-can-only-lead-to-unfair-things",
+        "https://www.mtggoldfish.com/articles/the-power-of-pauper-what-to-expect-in-2027",
         "https://www.mtggoldfish.com/articles/the-top-10-most-powerful-commanders-of-2026",
         "https://www.mtggoldfish.com/articles/this-week-in-legacy-the-year-ahead",
         "https://www.mtggoldfish.com/articles/vintage-101-coming-soon-2027",
         "https://www.mtggoldfish.com/articles/weekly-update-dec-27-ranking-all-commander-decks-from-2026"
       ],
       "latest_artwork": {
-        "id": "https://www.mtggoldfish.com/articles/this-week-in-legacy-the-year-ahead",
-        "image": "https://images1.mtggoldfish.com/featured_images/11851/the_year_ahead_featured.webp",
-        "image_type": "image/webp",
-        "image_length": 0
+        "id": "https://www.mtggoldfish.com/articles/single-scoop-oh-how-i-ve-missed-raffine",
+        "image": "https://images1.mtggoldfish.com/featured_images/11880/raffine_featured.webp",
+        "image_type": "image/webp"
       }
     }
   }
